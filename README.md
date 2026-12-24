@@ -4,7 +4,18 @@
 
 目标是在 ¥3–5k 预算内，从零跑通「机构设计 → 仿真 → 强化学习 → sim-to-real → 模仿学习 / VLA → 接入大模型」的完整闭环。
 
-## 硬件组合
+## 当前动手项目 · [自制四足机器狗](projects/quadruped/README.md)
+
+优先按 Cubic Doggo 07B 做一条三自由度腿，验证后扩展为 12 自由度整机。首个应用是用语音让机器狗站起、前进两秒并停稳。
+
+- [ ] 核对 leg1 图纸和物料报价，试打一个舵机座
+- [ ] 完成单腿台架测试及负载评估
+- [ ] 四足装配、标定、直行与转向
+- [ ] 接入大模型，验证动作执行、断网停车与人工接管
+
+## 机械臂、双足与人形学习路线
+
+以下为原有学习计划，可与四足项目分开推进。
 
 | 阶段 | 平台 | 预算 | 3D 打印 | 主要覆盖 |
 |---|---|---|---|---|
@@ -95,7 +106,7 @@ uv run playground/open_duck_mini_v2/mujoco_infer.py -o <path_to_.onnx>
 - **mjlab demo**（Unitree G1 人形走路）：`uvx --from mjlab --refresh demo`，或在 [Colab](https://colab.research.google.com/github/mujocolab/mjlab/blob/main/notebooks/demo.ipynb) 里看。
 - **Berkeley Humanoid Lite**：RL 行走、VR 遥操作、操作任务演示视频见项目主页与论文。
 
-## 建议节奏
+## 机械臂与双足学习节奏
 
 1. **第 1–4 周**：MuJoCo + LeRobot 仿真，跑通 CartPole / MuJoCo 环境 → 机械臂抓放模仿学习；用 MuJoCo Playground 网页查看器感受训练节奏。
 2. **第 5–8 周**：打印 SO-101，采集真实数据，微调 SmolVLA / π0，接 LLM 做任务规划。
@@ -129,7 +140,7 @@ uv run playground/open_duck_mini_v2/mujoco_infer.py -o <path_to_.onnx>
 - [google-deepmind/mujoco_playground](https://github.com/google-deepmind/mujoco_playground) — MuJoCo 学习环境与网页查看器
 - [mujocolab/mjlab](https://github.com/mujocolab/mjlab) — Isaac Lab API + MuJoCo Warp
 
-## 进度追踪
+## 机械臂与双足进度追踪
 
 - [ ] Phase 1：MuJoCo / LeRobot 仿真与模仿学习
 - [ ] Phase 2：打印并跑通 SO-101 机械臂 + VLA
